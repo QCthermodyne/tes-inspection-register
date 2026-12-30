@@ -1,0 +1,1 @@
+{"name":"thermodyne-plate-inventory","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"three":"0.188.0","clipper-lib":"6.4.2","jspdf":"4.2.1","jspdf-autotable":"5.0.9","exceljs":"4.4.0","@fontsource/ibm-plex-sans":"6.0.1","esbuild":"0.28.2"}}
