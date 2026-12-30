@@ -48,7 +48,7 @@ export function cleanPlate(d) {
   }
   const g = state.settings.grades.find(g => g.name === out.grade);
   const dens = Number(d.density || (g && g.density));
-  if (!(dens > 500 && dens < 25000)) throw new AppError('Density for this grade is missing. Add it in Settings.');
+  if (!(dens > 500 && dens < 25000)) throw new AppError('Enter the density of this grade in kg/m³, for example 7850.');
   out.density = dens;
   return out;
 }

@@ -12,11 +12,10 @@ import editor from './views/editor.js';
 import view3d from './views/view3d.js';
 import leftover from './views/leftover.js';
 import reports from './views/reports.js';
-import settings from './views/settings.js';
 
-const I = { dash: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-5H3zM13 8h8V3h-8z"/>', add: '<path d="M4 6h16v12H4zM12 9v6M9 12h6"/>', inv: '<path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>', cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L21 18M8.5 16L21 6"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>', left: '<path d="M4 4h7v9h9v7H4z"/>', rep: '<path d="M6 2h9l4 4v16H6zM9 11h7M9 15h7M9 7h3"/>', set: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>' };
-const NAV = [['dashboard', 'Dashboard', 'dash'], ['register', 'Plate Registration', 'add'], ['inventory', 'Plate Inventory', 'inv'], ['cutting', 'Cutting Management', 'cut'], ['view', '3D Cutting View', 'cube'], ['leftover', 'Leftover Inventory', 'left'], ['reports', 'Reports', 'rep'], ['settings', 'Settings', 'set']];
-const PAGES = { dashboard, register, inventory, cutting, editor, view: view3d, leftover, reports, settings };
+const I = { dash: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-5H3zM13 8h8V3h-8z"/>', add: '<path d="M4 6h16v12H4zM12 9v6M9 12h6"/>', inv: '<path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>', cut: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L21 18M8.5 16L21 6"/>', cube: '<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>', left: '<path d="M4 4h7v9h9v7H4z"/>', rep: '<path d="M6 2h9l4 4v16H6zM9 11h7M9 15h7M9 7h3"/>' };
+const NAV = [['dashboard', 'Dashboard', 'dash'], ['register', 'Plate Registration', 'add'], ['inventory', 'Plate Inventory', 'inv'], ['cutting', 'Cutting Management', 'cut'], ['view', '3D Cutting View', 'cube'], ['leftover', 'Leftover Inventory', 'left'], ['reports', 'Reports', 'rep']];
+const PAGES = { dashboard, register, inventory, cutting, editor, view: view3d, leftover, reports };
 let installEvent = null, installed = false;
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; if ($('.store')) chrome(); });
@@ -44,7 +43,7 @@ function chrome() {
   const c = state.settings.company, s = storage();
   $('.brand').innerHTML = `<img src="${esc(logo())}" alt="${esc(c.name)}"><b>Plate Inventory Register</b>`;
   const st = $('.store'); st.className = 'store' + (s.volatile ? ' bad' : '');
-  st.innerHTML = s.volatile ? '<b>Not saving.</b> This browser or preview blocks local storage. Open the file in Chrome or Edge.' : '<b>Saved on this device only.</b> Take regular backups in Settings.';
+  st.innerHTML = s.volatile ? '<b>Not saving.</b> This browser or preview blocks local storage. Open the file in Chrome or Edge.' : '<b>Saved on this device only.</b> Take regular backups from Reports.';
   $('.getapp').hidden = globalThis.__SINGLE_FILE__ || standalone() || installed;
 }
 function search() {

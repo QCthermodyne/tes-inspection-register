@@ -73,3 +73,4 @@ table.cards.pic td:first-child{grid-column:1}table.cards.pic td:nth-child(2){gri
 @media(max-width:860px){.reps table th,.reps table td{white-space:nowrap}}
 .getapp{border-color:#e0a800;background:#fff8e1;margin-left:auto}.getapp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.getapp:not([hidden])+.find{margin-left:0}
 @media(max-width:860px){.top{flex-wrap:wrap}.top h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.top .find{order:5;width:100%}.getapp{padding:6px 10px;font-size:13px}}
+.reps .backup{grid-column:2}@media(max-width:1000px){.reps .backup{grid-column:1}}

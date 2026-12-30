@@ -8,7 +8,7 @@ export default {
   title: 'Dashboard', live: true,
   render(el) {
     if (!state.plates.length) {
-el.innerHTML = `<section class="card empty"><h2>The plate register is empty</h2><p style="margin-top:8px">Register your first plate to begin. Cutting, leftover and reports fill in from there.</p><a class="btn primary" href="#/register">Register plate</a><p class="small" style="margin-top:16px">Moving from another device? <a href="#/settings">Restore a backup</a></p></section>`; return;
+el.innerHTML = `<section class="card empty"><h2>The plate register is empty</h2><p style="margin-top:8px">Register your first plate to begin. Cutting, leftover and reports fill in from there.</p><a class="btn primary" href="#/register">Register plate</a><p class="small" style="margin-top:16px">Moving from another device? <a href="#/reports">Restore a backup</a></p></section>`; return;
     }
     const t = totals(), heats = byHeat(), thk = byThickness(), jobs = byJobNo();
     const tile = (l, v, s, href, c) => `<a class="tile" href="#/${href}"><span>${c ? `<i style="background:${c}"></i>` : ''}${l}</span><b>${v}</b><em>${s}</em></a>`;

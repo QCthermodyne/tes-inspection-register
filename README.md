@@ -11,7 +11,7 @@ A local-first web application: plate registration, 3D view, nesting, cutting, le
 - Any system: `node server.js`, then open http://localhost:8080
 - Or upload this folder to any static web host. No build step.
 
-Use ONE way of opening it, always in the same browser. The single file, localhost and a hosted address each keep their OWN separate records. Move records between them with Settings > Backup and restore.
+Use ONE way of opening it, always in the same browser. The single file, localhost and a hosted address each keep their OWN separate records. Move records between them with Reports > Backup and restore.
 
 ## Daily use
 1. **Plate Registration** - enter heat, plate no., grade and size. Exact duplicates are refused.
@@ -19,7 +19,7 @@ Use ONE way of opening it, always in the same browser. The single file, localhos
 3. **Save as theoretical plan** reserves the material. **Confirm actual cutting** only after the plate is really cut.
 4. The leftover gets a Remnant ID with its real shape. Use it for the next job from **Leftover Inventory**.
 5. **3D Cutting View** - follow the chain plate > job > leftover > job, and play the cutting simulation.
-6. **Settings > Download full backup** regularly.
+6. **Reports > Download backup** regularly.
 
 ## How the numbers are made
 - All dimensions in mm; polygon arithmetic on a 0.001 mm integer grid (Clipper).
@@ -28,7 +28,7 @@ Use ONE way of opening it, always in the same browser. The single file, localhos
 - Strips narrower than the minimum reusable width become scrap trim. A connected leftover is never broken apart by this.
 - Pieces that are physically separate after the cut get separate Remnant IDs.
 - Every cut must balance: before = used + leftover + trim + kerf.
-- Weight = area x thickness x density of the grade (editable in Settings). It is theoretical, not a weighbridge value.
+- Weight = area x thickness x density of the grade (use Other grade in registration to add one). It is theoretical, not a weighbridge value.
 - Yield / utilisation = used / (used + trim + kerf + scrapped). Leftover in stock is not waste.
 - Discs are cut as 180-sided outlines (area 0.02 % under a true circle). Discs and custom outlines are nested by their bounding rectangle; parts can be moved closer by hand in the 2D layout.
 
@@ -44,7 +44,7 @@ Use ONE way of opening it, always in the same browser. The single file, localhos
 |---|---|
 | `js/geometry/` | polygon engine, cut calculation, nesting, Web Worker |
 | `js/core/` | storage adapter, state, atomic commits |
-| `js/services/` | plate / cutting / leftover rules, totals, backup, demo data |
+| `js/services/` | plate / cutting / leftover rules, totals, backup |
 | `js/three/` | Three.js viewer, simulation, toolbar |
 | `js/views/` | one file per screen |
 | `js/reports/` | eight reports, Excel / PDF / CSV |

@@ -26,4 +26,3 @@ export async function restore(b) {
   const log = [...b.log, { id: uid(), at: new Date().toISOString(), seq: 0, type: 'Backup restored', ref: '', text: `Backup of ${b.exportedAt}` }];
   await replaceAll({ plates: b.plates, remnants: b.remnants, jobs: b.jobs, docs: b.docs, log, files, meta: [{ ...DEFAULT_SETTINGS, ...b.settings, id: 'settings' }, { ...b.counters, id: 'counters' }] });
 }
-export const clearAll = () => replaceAll({ meta: [state.settings], log: [{ id: uid(), at: new Date().toISOString(), seq: 0, type: 'All records cleared', ref: '', text: 'Plates, cutting records, leftovers and documents were erased' }] });
